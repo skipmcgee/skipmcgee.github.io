@@ -4,8 +4,6 @@ personal:
   title: "Cybersecurity Engineer / Computer Scientist"
   tagline: "// Building Secure Infrastructure & Code"
   logo: "Skip McGee"
-  email: "notvalid@gmail.com"
-  phone: "+1 (555) 123-4567"
   location: "Santa Fe, NM"
   linkedin: "linkedin.com/in/skip-mcgee"
   github: "github.com/skipmcgee"
@@ -64,7 +62,7 @@ education:
     description: "Focus on systems security and software engineering."
 
   - degree: "Graduate Certificate in Defensive Cyber Operations"
-    institution: "SANS University"
+    institution: "SANS Technology Institute"
     period: "2019 - 2021"
     description: "Focused on linux security and threat hunting."
 
@@ -81,7 +79,7 @@ education:
   - degree: "Bachelor of Liberal Arts"
     institution: "St. John's College"
     period: "2006 - 2010"
-    description: "Focus on Math and Philosophy. Thesis on Fredrich Nietzsche."
+    description: "Focus on Math and Philosophy. Thesis on Friedrich Nietzsche."
 
 # Certifications
 certifications:
@@ -280,7 +278,7 @@ gallery:
     description: "Dunes and sky at White Sands, flipped — the horizon reads the same either way you hold it."
 
   - title: "Ridge Line at Dusk"
-    image: "/assets/img/hunter.jpg"
+    image: "/assets/img/hunter1.jpg"
     alt: "A silhouette of a person carrying gear along a ridge at sunset."
     tag: "New Mexico"
     description: "The walk out, timed badly and lit perfectly."

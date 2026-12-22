@@ -1,18 +1,47 @@
-// Theme Toggle
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Theme Toggle (the saved theme is applied by the inline script in the layout's <head>)
+function saveTheme(theme) {
+    try {
+        localStorage.setItem('theme', theme);
+    } catch (e) { /* storage blocked: the choice lasts for this page only */ }
+}
+
 function toggleTheme() {
-    const body = document.body;
+    const root = document.documentElement;
     const themeToggle = document.querySelector('.theme-toggle');
 
-    if (body.getAttribute('data-theme') === 'light') {
-        body.removeAttribute('data-theme');
+    if (root.getAttribute('data-theme') === 'light') {
+        root.removeAttribute('data-theme');
         themeToggle.textContent = '◉';
-        localStorage.setItem('theme', 'dark');
+        saveTheme('dark');
     } else {
-        body.setAttribute('data-theme', 'light');
+        root.setAttribute('data-theme', 'light');
         themeToggle.textContent = '○';
-        localStorage.setItem('theme', 'light');
+        saveTheme('light');
     }
 }
+
+// Mobile menu
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+function setMenu(open) {
+    navLinks.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.textContent = open ? '✕' : '☰';
+}
+
+navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setMenu(false));
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        setMenu(false);
+        navToggle.focus();
+    }
+});
 
 // Custom Cursor
 const cursor = document.querySelector('.cursor');
@@ -30,7 +59,8 @@ document.addEventListener('mousemove', (e) => {
 
 // Intersection Observer for animations
 const observerOptions = {
-    threshold: 0.1,
+    // Any overlap counts: a ratio can be unreachable for sections taller than the screen
+    threshold: 0,
     rootMargin: '0px 0px -50px 0px'
 };
 
@@ -57,7 +87,7 @@ document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach(anchor => {
         if (target) {
             e.preventDefault();
             target.scrollIntoView({
-                behavior: 'smooth',
+                behavior: reduceMotion ? 'auto' : 'smooth',
                 block: 'start'
             });
         }
@@ -122,7 +152,7 @@ style.textContent = `
 document.head.appendChild(style);
 
 // Initialize matrix rain
-createMatrixRain();
+if (!reduceMotion) createMatrixRain();
 
 // Glitch effect for title
 function glitchEffect() {
@@ -137,7 +167,7 @@ function glitchEffect() {
 }
 
 // Random glitch effect
-setInterval(glitchEffect, 2000 + Math.random() * 4000);
+if (!reduceMotion) setInterval(glitchEffect, 2000 + Math.random() * 4000);
 
 // Terminal typing effect
 function typeWriter(element, text, speed = 100) {
@@ -154,13 +184,13 @@ function typeWriter(element, text, speed = 100) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Load saved theme
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-        document.body.setAttribute('data-theme', 'light');
+    // Match the toggle icon to the theme already applied
+    if (document.documentElement.getAttribute('data-theme') === 'light') {
         const themeToggle = document.querySelector('.theme-toggle');
         if (themeToggle) themeToggle.textContent = '○';
     }
+
+    if (reduceMotion) return;
 
     // Initialize typing effect for subtitle
     setTimeout(() => {
@@ -181,20 +211,9 @@ window.addEventListener('scroll', () => {
     scrollProgress.style.width = scrollPercent + '%';
 
     // Navbar background on scroll
-    const nav = document.querySelector('nav');
-    const isLight = document.body.getAttribute('data-theme') === 'light';
+    document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 100);
 
-    if (window.scrollY > 100) {
-        nav.style.background = isLight
-            ? 'rgba(255, 255, 255, 0.95)'
-            : 'rgba(10, 10, 15, 0.95)';
-        nav.style.backdropFilter = 'blur(20px)';
-    } else {
-        nav.style.background = isLight
-            ? 'rgba(255, 255, 255, 0.9)'
-            : 'rgba(10, 10, 15, 0.9)';
-        nav.style.backdropFilter = 'blur(20px)';
-    }
+    if (reduceMotion) return;
 
     // Parallax effect for floating elements
     const scrolled = window.pageYOffset;
