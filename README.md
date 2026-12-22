@@ -4,6 +4,10 @@
 
 - `https://github.com/realnamesareboring/jekyll-and-hire`
 
+## Original site
+
+The original version of this site is kept on the [`static-site`](https://github.com/skipmcgee/skipmcgee.github.io/tree/static-site) branch for reference. The live site is built from `main`.
+
 ### Prerequisites
 
 Before you begin, make sure you have:
