@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
+    <!-- Runs before first paint: enables JS-only styles and applies the saved theme -->
+    <script>
+        document.documentElement.classList.add('js');
+        try {
+            if (localStorage.getItem('theme') === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        } catch (e) { /* storage blocked: use the default theme */ }
+    </script>
+
     <!-- SEO Meta Tags -->
     <title>{{ page.title | default: site.title }}</title>
     <meta name="keywords" content="{{ site.data.portfolio.seo.keywords }}">
@@ -34,7 +44,8 @@
     <nav>
         <div class="nav-container">
             <div class="logo">{{ site.data.portfolio.personal.logo }}</div>
-            <ul class="nav-links">
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">☰</button>
+            <ul class="nav-links" id="nav-links">
                 {% for nav_item in site.data.portfolio.navigation %}
                 <li><a href="{{ nav_item.href }}">{{ nav_item.label }}</a></li>
                 {% endfor %}
@@ -47,7 +58,7 @@
     {{ content }}
     
     <!-- Scripts -->
-    <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/main.js' | relative_url }}" onerror="document.documentElement.classList.remove('js')"></script>
     
     <!-- Analytics (if configured) -->
     {% if site.google_analytics %}

@@ -2,7 +2,16 @@ title: "Skip McGee - Cybersecurity Engineer & Computer Scientist"
 description: "Cybersecurity Engineer and Computer Scientist with a variety of interests: application development, scripting, SIEM, threat hunting, networking, vulnerability scanning and device hardening."
 url: "https://skipmcgee.github.io"
 baseurl: ""
-image: "/assets/img/profile.jpg"
+
+# Link-preview image. jekyll-seo-tag only reads this from pages, not from the
+# top level of this file. Pages can override it in their front matter.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: "/assets/img/profile.jpg"
+      twitter:
+        card: "summary"
 
 # GitHub Pages' production build doesn't run through Bundler, so plugins in
 # the Gemfile's :jekyll_plugins group are never auto-required there — they

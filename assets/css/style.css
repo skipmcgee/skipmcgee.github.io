@@ -75,15 +75,10 @@
             overflow-x: hidden;
         }
 
-        /* Hide scrollbar for all browsers */
         html {
-            scrollbar-width: none;
-            -ms-overflow-style: none;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-cyber) var(--bg-secondary);
             scroll-behavior: smooth;
-        }
-
-        html::-webkit-scrollbar {
-            display: none;
         }
 
         /* Cyber Grid Background */
@@ -157,6 +152,14 @@
         [data-theme="light"] nav {
             background: rgba(255, 255, 255, 0.9);
             border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 15, 0.95);
+        }
+
+        [data-theme="light"] nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
         }
 
         nav::after {
@@ -264,6 +267,20 @@
             background: var(--primary-cyber);
             color: var(--bg-primary);
             box-shadow: var(--glow-primary);
+        }
+
+        /* Mobile menu button, shown in the max-width: 768px block */
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: 2px solid var(--primary-cyber);
+            border-radius: 4px;
+            width: 50px;
+            height: 40px;
+            cursor: pointer;
+            color: var(--primary-cyber);
+            font-size: 1.2rem;
+            line-height: 1;
         }
 
         /* Hero Section */
@@ -473,14 +490,18 @@
             padding: 6rem 2rem;
             max-width: 1200px;
             margin: 0 auto;
-            opacity: 0;
-            transform: translateY(50px);
             transition: all 0.8s ease;
             position: relative;
             z-index: 10;
         }
 
-        .section.visible {
+        /* Hidden until scrolled to, but only when JavaScript can reveal it */
+        .js .section {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .js .section.visible {
             opacity: 1;
             transform: translateY(0);
         }
@@ -941,8 +962,49 @@
         }
 
         @media (max-width: 768px) {
-            .nav-links {
+            .js .nav-toggle {
+                display: block;
+            }
+
+            .js .nav-links {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 1rem 2rem;
+                max-height: calc(100vh - 4.5rem);
+                max-height: calc(100dvh - 4.5rem);
+                overflow-y: auto;
+                background: var(--bg-primary);
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .js .nav-links.open {
+                display: flex;
+            }
+
+            .js .nav-links a {
+                display: block;
+                padding: 0.75rem 0;
+                font-size: 1rem;
+            }
+
+            .js .nav-links .theme-toggle {
+                margin-top: 0.5rem;
+            }
+
+            /* Without JavaScript the links simply wrap below the logo */
+            html:not(.js) nav {
+                position: static;
+            }
+
+            html:not(.js) .nav-container,
+            html:not(.js) .nav-links {
+                flex-wrap: wrap;
             }
 
             .hero-title {
@@ -1318,6 +1380,8 @@
 .lightbox.open {
     opacity: 1;
     visibility: visible;
+    /* Visible at once, so the close button can take focus on open */
+    transition: opacity 0.3s ease, visibility 0s;
 }
 
 .lightbox-backdrop {
@@ -1419,7 +1483,8 @@
     font-size: 1.3rem;
     line-height: 1;
     cursor: pointer;
-    transition: all 0.3s ease;
+    /* Not "all": that would delay visibility and block focus on open */
+    transition: border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .lightbox-close:hover {
@@ -1442,7 +1507,8 @@
     font-size: 1.6rem;
     line-height: 1;
     cursor: pointer;
-    transition: all 0.3s ease;
+    /* Not "all": that would delay visibility and block focus on open */
+    transition: border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .lightbox-nav:hover {
@@ -1502,12 +1568,43 @@
     }
 }
 
+/* No mouse, no custom cursor (it would sit in the top-left corner) */
+@media (hover: none) {
+    .cursor,
+    .cursor-follower {
+        display: none;
+    }
+}
+
+/* 404 page */
+.not-found {
+    min-height: 100vh;
+    text-align: center;
+    padding-top: 12rem;
+}
+
+.not-found p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+/* Jump straight to the end state of every animation and transition */
 @media (prefers-reduced-motion: reduce) {
-    .gallery-card,
-    .gallery-card img,
-    .gallery-card-caption,
-    .lightbox,
-    .lightbox-content {
-        transition: none;
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-delay: 0s !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-delay: 0s !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .terminal-lines {
+        display: none;
     }
 }

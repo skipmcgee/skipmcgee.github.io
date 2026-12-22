@@ -46,6 +46,16 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lastFocused) lastFocused.focus();
     }
 
+    // Keep Tab and Shift+Tab inside the open dialog
+    function trapFocus(e) {
+        const buttons = [closeBtn, prevBtn, nextBtn];
+        const step = e.shiftKey ? -1 : 1;
+        const from = buttons.indexOf(document.activeElement);
+        const next = from === -1 ? 0 : (from + step + buttons.length) % buttons.length;
+        e.preventDefault();
+        buttons[next].focus();
+    }
+
     function show(delta) {
         currentIndex = (currentIndex + delta + photos.length) % photos.length;
         render(currentIndex);
@@ -64,6 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('keydown', (e) => {
         if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Tab') trapFocus(e);
         if (e.key === 'Escape') close();
         if (e.key === 'ArrowLeft') show(-1);
         if (e.key === 'ArrowRight') show(1);
