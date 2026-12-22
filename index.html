@@ -21,6 +21,10 @@ title: "Skip McGee - Cybersecurity Engineer & Computer Scientist"
         <h1 class="hero-title">{{ site.data.portfolio.personal.name }}<span class="terminal-cursor">_</span></h1>
         <p class="hero-subtitle">{{ site.data.portfolio.personal.title }}</p>
         <p class="hero-tagline">{{ site.data.portfolio.personal.tagline }}</p>
+        <div class="hero-links">
+            <a href="{{ site.data.portfolio.personal.linkedin }}" class="project-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="{{ site.data.portfolio.personal.github }}" class="project-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
     </div>
 </section>
 
@@ -43,8 +47,6 @@ title: "Skip McGee - Cybersecurity Engineer & Computer Scientist"
         </div>
     </div>
 </section>
-
-<!-- Replace the Resume Section in your index.html with this updated version -->
 
 <!-- Resume Section -->
 <section id="resume" class="section">
@@ -113,7 +115,7 @@ title: "Skip McGee - Cybersecurity Engineer & Computer Scientist"
         {% for skill in site.data.portfolio.skills %}
         <div class="skill-card">
             <div class="skill-icon">{{ skill.icon }}</div>
-            <h4>{{ skill.category }}</h4>
+            <h3>{{ skill.category }}</h3>
             <div class="skill-tags">
                 {% for tag in skill.tags %}
                 <span class="skill-tag">{{ tag }}</span>
@@ -133,7 +135,7 @@ title: "Skip McGee - Cybersecurity Engineer & Computer Scientist"
             <div class="project-image">{{ project.icon }}</div>
             <div class="project-content">
                 {% if project.url %}
-                <h4>
+                <h3>
                     <a href="{{ project.url }}" 
                        class="project-title-link" 
                        target="_blank" 
@@ -141,9 +143,9 @@ title: "Skip McGee - Cybersecurity Engineer & Computer Scientist"
                        aria-label="Visit {{ project.title }} project">
                         {{ project.title }}
                     </a>
-                </h4>
+                </h3>
                 {% else %}
-                <h4>{{ project.title }}</h4>
+                <h3>{{ project.title }}</h3>
                 {% endif %}
                 
                 <p>{{ project.description }}</p>
@@ -172,7 +174,7 @@ title: "Skip McGee - Cybersecurity Engineer & Computer Scientist"
             <div class="project-image">{{ publication.icon }}</div>
             <div class="project-content">
                 {% if publication.url %}
-                <h4>
+                <h3>
                     <a href="{{ publication.url }}" 
                        class="project-title-link" 
                        target="_blank" 
@@ -180,9 +182,9 @@ title: "Skip McGee - Cybersecurity Engineer & Computer Scientist"
                        aria-label="Visit {{ publication.title }} publication">
                         {{ publication.title }}
                     </a>
-                </h4>
+                </h3>
                 {% else %}
-                <h4>{{ publication.title }}</h4>
+                <h3>{{ publication.title }}</h3>
                 {% endif %}
                 <p>{{ publication.description }}</p>
                 <p>{{ publication.date }}</p>
