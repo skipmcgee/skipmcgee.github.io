@@ -5,8 +5,8 @@ personal:
   tagline: "// Building Secure Infrastructure & Code"
   logo: "Skip McGee"
   location: "Santa Fe, NM"
-  linkedin: "linkedin.com/in/skip-mcgee"
-  github: "github.com/skipmcgee"
+  linkedin: "https://linkedin.com/in/skip-mcgee"
+  github: "https://github.com/skipmcgee"
   profileImage: "/assets/img/profile.jpg"
   bio:
     - "I'm a computer scientist with a demonstrated history of excellence across a variety of technical competencies: software development, DevSecOps, Kubernetes, CI/CD, SIEM analytics, networking, vulnerability scanning and device hardening."
@@ -291,7 +291,7 @@ gallery:
 
   - title: "Task Force 51 / 5th MEB"
     image: "/assets/img/thelooters.jpg"
-    alt: "The Looters"
+    alt: "Two rows of Marines in desert uniforms and body armor, posed with rifles on gravel in front of tents and camouflage netting."
     tag: "USMC Deployment"
     description: "The DJC2 20.2 team, Task Force 51 / 5th Marine Expeditionary Brigade."
 

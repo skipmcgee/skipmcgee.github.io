@@ -21,7 +21,8 @@
 
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ '/assets/fonts/jetbrains-mono-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     
     <!-- Styles -->
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
@@ -55,7 +56,17 @@
     </nav>
     
     <!-- Main Content -->
+    <main>
     {{ content }}
+    </main>
+
+    <footer class="site-footer">
+        <p>{{ site.data.portfolio.personal.name }}</p>
+        <div class="footer-links">
+            <a href="{{ site.data.portfolio.personal.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="{{ site.data.portfolio.personal.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+    </footer>
     
     <!-- Scripts -->
     <script src="{{ '/assets/js/main.js' | relative_url }}" onerror="document.documentElement.classList.remove('js')"></script>
